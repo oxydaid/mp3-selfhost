@@ -1,0 +1,17 @@
+[Unit]
+Description=AlexMusic
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/musik
+EnvironmentFile=/etc/alexmusic/env
+Environment=DATA_DIR=/var/lib/alexmusic
+StateDirectory=alexmusic
+DynamicUser=yes
+Restart=always
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
