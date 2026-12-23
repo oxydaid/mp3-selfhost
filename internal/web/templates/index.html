@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlexMusic</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body data-base="{{.BaseURL}}" data-max-mb="{{.MaxMB}}">
+<header class="wrap">
+  <h1 class="brand"><span class="logo">♪</span> AlexMusic</h1>
+  <form method="post" action="/logout"><button class="sub">Keluar</button></form>
+</header>
+
+<main class="wrap">
+  <section id="drop" class="card drop" tabindex="0">
+    <p class="muted">Seret file MP3 ke sini atau <label>pilih file<input id="picker" type="file" accept=".mp3,audio/mpeg" multiple hidden></label></p>
+    <small>Maksimal {{.MaxMB}} MB per file</small>
+    <ul id="uploads"></ul>
+  </section>
+
+  <section class="card">
+    <form class="search" method="get" action="/">
+      <input type="search" name="q" value="{{.Query}}" placeholder="Cari judul...">
+      <button>Cari</button>
+    </form>
+
+    {{if .Tracks}}
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Judul</th><th>Durasi</th><th>Ukuran</th><th>Tanggal</th><th>Putar</th><th></th></tr></thead>
+      <tbody>
+      {{range .Tracks}}
+      <tr data-id="{{.ID}}" data-url="{{$.BaseURL}}/m/{{.Filename}}">
+        <td class="name"><span class="title">{{.Title}}</span>{{if or .Artist .Album}}<small>{{.Artist}}{{if and .Artist .Album}} &middot; {{end}}{{.Album}}</small>{{end}}</td>
+        <td class="dim">{{duration .DurationSeconds}}</td>
+        <td class="dim">{{size .SizeBytes}}</td>
+        <td class="dim">{{.CreatedAt.Format "02 Jan 2006"}}</td>
+        <td><audio controls preload="none" src="/m/{{.Filename}}"></audio></td>
+        <td><div class="actions">
+          <button data-act="copy" class="cream">Salin link</button>
+          <button data-act="rename" class="sub">Ubah</button>
+          <button data-act="delete" class="danger">Hapus</button>
+        </div></td>
+      </tr>
+      {{end}}
+      </tbody>
+    </table>
+    </div>
+    <nav class="pager">
+      <span>{{if gt .Page 1}}<a href="/?q={{.Query}}&page={{add .Page -1}}">&larr; Sebelumnya</a>{{end}}</span>
+      <span>Halaman {{.Page}} &middot; {{.Total}} lagu</span>
+      <span>{{if .HasNext}}<a href="/?q={{.Query}}&page={{add .Page 1}}">Berikutnya &rarr;</a>{{end}}</span>
+    </nav>
+    {{else}}<p class="empty">Belum ada lagu.</p>{{end}}
+  </section>
+</main>
+
+<div id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login - AlexMusic</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="center">
+<main class="card narrow">
+  <header>
+    <div class="logo">♪</div>
+    <h1>AlexMusic</h1>
+    <p class="muted">Masuk sebagai admin</p>
+  </header>
+  {{with .}}<p class="error">{{.}}</p>{{end}}
+  <form method="post" action="/login">
+    <label class="field">Username <input name="username" autocomplete="username" required autofocus></label>
+    <label class="field">Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="block">Masuk</button>
+  </form>
+</main>
+</body>
+</html>
